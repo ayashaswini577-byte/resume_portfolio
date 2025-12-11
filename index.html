@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Online Application / Registration</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Online Application / Registration Form</h1>
+
+    <section id="form-section">
+      <form id="appForm" method="post" autocomplete="off">
+        <div class="row">
+          <label for="fullname">Full Name *</label>
+          <input id="fullname" name="fullname" type="text" required />
+        </div>
+
+        <div class="row">
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+
+        <div class="row">
+          <label for="phone">Phone *</label>
+          <input id="phone" name="phone" type="tel" required pattern="[0-9+\-\s]{7,20}" />
+        </div>
+
+        <div class="row">
+          <label for="dob">Date of Birth</label>
+          <input id="dob" name="dob" type="date" />
+        </div>
+
+        <div class="row">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender">
+            <option value="">-- Select --</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Other</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="3"></textarea>
+        </div>
+
+        <div class="row">
+          <label for="course">Applying For</label>
+          <select id="course" name="course">
+            <option value="">-- Select --</option>
+            <option>B.Sc</option>
+            <option>B.Tech</option>
+            <option>MBA</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="remark">Remarks / Additional Info</label>
+          <textarea id="remark" name="remark" rows="3"></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="submitBtn" type="submit">Submit Application</button>
+          <button id="resetBtn" type="reset" class="link">Reset</button>
+        </div>
+
+        <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section id="result-section" class="hidden">
+      <div class="result-card" id="resultCard">
+        <!-- returned formatted HTML from PHP will be injected here -->
+      </div>
+
+      <div class="result-actions">
+        <button id="editBtn">Edit / New Application</button>
+        <button id="printBtn">Print / Save as PDF</button>
+      </div>
+    </section>
+
+    <footer>
+      <small>Made with HTML, CSS, JavaScript (jQuery) & PHP</small>
+    </footer>
+  </main>
+</body>
+</html>
